@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Great Cleaning Business Fair — Investigation Portal</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    :root {
+      --bg-page: #f5f7fb;
+      --primary: #4f7cac;
+      --primary-pastel: #dbeafe;
+      --primary-text: #1e40af;
+      --mint-bg: #e6f7ef;
+      --mint-border: #b7e4c7;
+      --mint-text: #1b6b48;
+      --peach-bg: #fff1e6;
+      --peach-border: #ffd6ba;
+      --peach-text: #9c4221;
+      --lavender-bg: #f3e8ff;
+      --lavender-border: #d8b4fe;
+      --lavender-text: #6b21a8;
+      --rose-bg: #ffe4e6;
+      --rose-border: #fecdd3;
+      --rose-text: #be123c;
+      --text-main: #334155;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg-page); color: var(--text-main); padding: 20px; }
+    .container { max-width: 860px; margin: 0 auto; }
+
+    /* Top Bar */
+    .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .top-btn {
+      background: #ffffff; border: 1.5px solid #cbd5e1; color: var(--text-main);
+      padding: 8px 15px; border-radius: 22px; font-size: 13px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s;
+    }
+    .top-btn:hover { background: var(--primary-pastel); border-color: #93c5fd; color: var(--primary-text); }
+
+    /* Cards */
+    .card {
+      background: #ffffff; border: 1.5px solid var(--border); border-radius: var(--radius);
+      padding: 28px; box-shadow: 0 6px 18px rgba(148, 163, 184, 0.12); margin-bottom: 24px;
+    }
+
+    /* Portal Header */
+    .portal-banner {
+      background: linear-gradient(135deg, #e0f2fe 0%, #ede9fe 100%);
+      border: 1.5px solid #c7d2fe;
+      border-radius: 14px; padding: 24px; text-align: center; margin-bottom: 24px;
+    }
+    .portal-banner h1 { margin: 8px 0 4px; color: #3730a3; font-size: 24px; letter-spacing: 0.5px; }
+    .portal-banner p { margin: 0; color: #475569; font-weight: 600; font-size: 15px; }
+    .portal-banner small { color: #64748b; display: block; margin-top: 4px; }
+
+    /* Form Controls */
+    label.field-label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 8px; color: #475569; }
+    select, input[type="text"], input[type="password"], input[type="number"], textarea {
+      width: 100%; padding: 12px 16px; border: 1.5px solid #cbd5e1; border-radius: 24px;
+      font-size: 15px; outline: none; transition: border 0.2s, background 0.2s; background: #fafbff; color: var(--text-main);
+    }
+    textarea { border-radius: 14px; min-height: 90px; resize: vertical; }
+    select:focus, input:focus, textarea:focus { border-color: #818cf8; background: #ffffff; }
+
+    /* Group Selector Grid */
+    .group-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+    .group-option {
+      border: 1.5px solid var(--border); border-radius: 14px; padding: 14px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      cursor: pointer; font-weight: 600; transition: all 0.15s; background: #f8fafc;
+    }
+    .group-option.active { border-color: #818cf8; background: #eef2ff; color: #3730a3; }
+
+    /* Pastel Primary & Secondary Buttons */
+    .btn-primary {
+      width: 100%; background: #c7d2fe; color: #312e81; border: 1.5px solid #a5b4fc; padding: 15px;
+      border-radius: 30px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 18px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.15s;
+    }
+    .btn-primary:hover { background: #a5b4fc; color: #1e1b4b; }
+    .btn-primary:disabled { background: #e2e8f0; border-color: #cbd5e1; color: #94a3b8; cursor: not-allowed; }
+
+    .btn-secondary {
+      background: var(--peach-bg); color: var(--peach-text); border: 1.5px solid var(--peach-border);
+      padding: 12px 20px; border-radius: 26px; font-size: 14px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: all 0.15s;
+    }
+    .btn-secondary:hover { background: #fed7aa; }
+    .btn-secondary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* Progress Bar */
+    .progress-header { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+    .progress-track { height: 10px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin-bottom: 24px; }
+    .progress-fill { height: 100%; background: #6ee7b7; width: 0%; transition: width 0.25s; }
+
+    /* Business Sections */
+    .biz-box { border-radius: 16px; padding: 20px; margin-bottom: 20px; }
+    .biz-1 { background: var(--mint-bg); border: 1.5px solid var(--mint-border); }
+    .biz-2 { background: var(--peach-bg); border: 1.5px solid var(--peach-border); }
+    .biz-box h3 { margin: 0 0 16px; font-size: 17px; color: #334155; }
+    .q-item { margin-bottom: 14px; }
+    .q-item label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+
+    /* Locked / Completed State */
+    .status-screen { text-align: center; padding: 20px 10px; }
+    .check-circle {
+      width: 56px; height: 56px; border-radius: 50%; background: var(--mint-bg); border: 2px solid #6ee7b7;
+      color: var(--mint-text); font-size: 28px; display: inline-flex; align-items: center;
+      justify-content: center; margin-bottom: 12px;
+    }
+    .lock-banner {
+      border-top: 1.5px solid var(--border); margin-top: 24px; padding-top: 20px;
+      color: var(--text-muted); font-size: 14px;
+    }
+    .action-row {
+      display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 16px;
+    }
+
+    /* Landscape Presentation Report (Captured for PNG) */
+    .report-wrapper { overflow-x: auto; margin-top: 24px; }
+    #landscapeReport {
+      width: 960px; background: #ffffff; border: 2px solid #cbd5e1; border-radius: 16px;
+      padding: 28px; margin: 0 auto; color: #334155;
+    }
+    .report-header { text-align: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 14px; margin-bottom: 20px; }
+    .report-header h2 { margin: 0; color: #3730a3; font-size: 24px; }
+    .report-badge {
+      display: inline-block; background: #e0f2fe; color: #0369a1; font-size: 12px;
+      font-weight: 700; padding: 4px 12px; border-radius: 20px; margin-top: 6px;
+    }
+    .report-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+    .report-col { border-radius: 12px; padding: 18px; }
+    .report-col.left { background: #eff6ff; border: 1.5px solid #bfdbfe; }
+    .report-col.right { background: #ecfdf5; border: 1.5px solid #a7f3d0; }
+    .report-col h4 { margin: 0 0 12px; font-size: 16px; border-bottom: 1px solid rgba(0,0,0,0.08); padding-bottom: 6px; }
+    .report-qa { margin-bottom: 10px; font-size: 13.5px; }
+    .report-qa strong { display: block; color: #475569; }
+    .report-qa span { color: #1e293b; }
+    .report-findings { background: #faf5ff; border: 1.5px solid #e9d5ff; border-radius: 12px; padding: 16px; }
+    .report-footer {
+      display: flex; justify-content: space-between; margin-top: 16px; font-size: 13px;
+      font-weight: 600; color: #475569;
+    }
+
+    /* Teacher Dashboard & Settings */
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; border-bottom: 1.5px solid var(--border); padding-bottom: 12px; margin: 16px 0; }
+    .tab-btn {
+      padding: 8px 16px; border-radius: 20px; border: 1.5px solid var(--border); background: #f8fafc;
+      font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; color: var(--text-main);
+    }
+    .tab-btn.active { background: #c7d2fe; color: #312e81; border-color: #a5b4fc; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14px; }
+    th, td { text-align: left; padding: 12px; border-bottom: 1px solid var(--border); }
+    .badge-sub { color: var(--mint-text); background: var(--mint-bg); padding: 4px 10px; border-radius: 12px; font-weight: 700; font-size: 12px; display: inline-block; }
+    .badge-pend { color: var(--peach-text); background: var(--peach-bg); padding: 4px 10px; border-radius: 12px; font-weight: 600; font-size: 12px; display: inline-block; }
+    .badge-edit-req { color: var(--rose-text); background: var(--rose-bg); border: 1px solid var(--rose-border); padding: 4px 10px; border-radius: 12px; font-weight: 700; font-size: 12px; display: inline-block; margin-top: 4px; }
+
+    .btn-sm {
+      padding: 6px 12px; border-radius: 10px; border: 1.5px solid #cbd5e1;
+      background: #ffffff; cursor: pointer; font-size: 12px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 5px; color: var(--text-main);
+    }
+    .btn-sm:hover { background: #f1f5f9; }
+    .btn-reopen { background: var(--peach-bg); border-color: var(--peach-border); color: var(--peach-text); }
+    .btn-reopen:hover { background: #fed7aa; }
+
+    .class-chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 14px; border-radius: 22px; font-size: 13px; font-weight: 600; margin: 4px;
+      border: 1.5px solid transparent;
+    }
+    .class-chip.active-class { background: var(--mint-bg); border-color: var(--mint-border); color: var(--mint-text); }
+    .class-chip.inactive-class { background: #f1f5f9; border-color: #cbd5e1; color: #64748b; }
+    .class-chip button {
+      background: rgba(255,255,255,0.75); border: 1px solid rgba(0,0,0,0.08); border-radius: 12px;
+      font-size: 11px; font-weight: 700; cursor: pointer; padding: 2px 8px; color: inherit;
+    }
+    .class-chip button:hover { background: #ffffff; }
+
+    /* Question Editor Rows */
+    .q-edit-row {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 10px;
+    }
+    .q-edit-row input {
+      padding: 10px 14px; font-size: 14px; background: #ffffff;
+    }
+    .btn-del-q {
+      background: var(--rose-bg); color: var(--rose-text); border: 1.5px solid var(--rose-border);
+      border-radius: 50%; width: 34px; height: 34px; flex-shrink: 0; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .btn-del-q:hover { background: #fecdd3; }
+
+    /* Printable Blank Worksheet Preview */
+    .printable-sheet {
+      width: 960px; background: #ffffff; border: 2px solid #cbd5e1; border-radius: 16px;
+      padding: 28px; margin: 0 auto; color: #1e293b;
+    }
+    .blank-line {
+      border-bottom: 1.5px dashed #94a3b8; height: 24px; margin-top: 4px; margin-bottom: 12px;
+    }
+
+    /* Custom In-Page Modal (Preserves Fullscreen Mode) */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(30, 41, 59, 0.45); backdrop-filter: blur(3px);
+      display: flex; align-items: center; justify-content: center; z-index: 9999; padding: 20px;
+    }
+    .modal-card {
+      background: #ffffff; border: 1.5px solid #c7d2fe; border-radius: 18px;
+      max-width: 420px; width: 100%; padding: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      text-align: center;
+    }
+    .modal-card h3 { margin: 0 0 8px; color: #312e81; font-size: 18px; }
+    .modal-card p { margin: 0 0 16px; color: var(--text-muted); font-size: 14px; line-height: 1.5; }
+    .modal-actions { display: flex; gap: 10px; justify-content: center; margin-top: 16px; }
+    .modal-btn {
+      flex: 1; padding: 11px 16px; border-radius: 22px; font-size: 14px; font-weight: 700;
+      cursor: pointer; border: 1.5px solid transparent;
+    }
+    .modal-btn-cancel { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+    .modal-btn-confirm { background: #c7d2fe; color: #312e81; border-color: #a5b4fc; }
+
+    .hidden { display: none !important; }
+    .error-msg { color: #be123c; font-size: 14px; margin-top: 10px; text-align: center; font-weight: 600; }
+    .success-msg { color: #1b6b48; font-size: 14px; margin-top: 10px; text-align: center; font-weight: 600; }
+
+    /* Print Styles for Paper Backup Worksheet */
+    @media print {
+      body { background: #ffffff !important; padding: 0 !important; }
+      body * { visibility: hidden; }
+      #printableWorksheetArea, #printableWorksheetArea * { visibility: visible; }
+      #printableWorksheetArea {
+        position: absolute; left: 0; top: 0; width: 100% !important;
+        border: none !important; box-shadow: none !important; padding: 10px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- TOP UTILITY BAR -->
+  <div class="top-bar">
+    <button class="top-btn" id="fullscreenBtn" onclick="toggleFullscreen()">
+      <span id="fsIcon">⛶</span> <span id="fsText">Fullscreen</span>
+    </button>
+    <button class="top-btn" onclick="openTeacherLogin()">
+      <span>👩‍🏫</span> <span>Teacher Control Center</span>
+    </button>
+  </div>
+
+  <!-- VIEW 1: STUDENT LOGIN PORTAL -->
+  <div id="loginView" class="card">
+    <div class="portal-banner">
+      <div style="font-size: 28px;">📋</div>
+      <h1>THE GREAT CLEANING BUSINESS FAIR</h1>
+      <p>Investigation Team Portal</p>
+      <small>Investigate • Interview • Discover • Report</small>
+    </div>
+
+    <div style="margin-bottom: 18px;">
+      <label class="field-label">🏫 Select your class</label>
+      <select id="classSelect"></select>
+    </div>
+
+    <label class="field-label">👥 Select your group</label>
+    <div class="group-grid" id="groupGrid">
+      <div class="group-option active" data-group="Group 1" onclick="selectGroup(this)">
+        <span>👥 Group 1</span><span>✓</span>
+      </div>
+      <div class="group-option" data-group="Group 2" onclick="selectGroup(this)">
+        <span>👥 Group 2</span><span></span>
+      </div>
+      <div class="group-option" data-group="Group 3" onclick="selectGroup(this)">
+        <span>👥 Group 3</span><span></span>
+      </div>
+      <div class="group-option" data-group="Group 4" onclick="selectGroup(this)">
+        <span>👥 Group 4</span><span></span>
+      </div>
+    </div>
+
+    <div>
+      <label class="field-label">🔑 Group access code (Official Recorder only)</label>
+      <input type="password" id="groupCodeInput" placeholder="Enter your group's secret code" onkeydown="if(event.key==='Enter') startInvestigation()" />
+    </div>
+
+    <button class="btn-primary" id="startBtn" onclick="startInvestigation()">
+      <span>🚀</span> <span>Start Investigation</span>
+    </button>
+    <div id="loginError" class="error-msg"></div>
+    <p style="text-align:center; font-size:13px; color:var(--text-muted); margin-top:12px;">
+      🔒 Only one final submission is allowed per group (6–7 members).
+    </p>
+  </div>
+
+  <!-- VIEW 2: INVESTIGATION WORKSHEET -->
+  <div id="worksheetView" class="card hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+      <div>
+        <h2 style="margin:0;" id="wsHeaderTitle">Investigation Worksheet</h2>
+        <small style="color:var(--text-muted);" id="wsSubTitle"></small>
+      </div>
+      <button class="btn-sm" onclick="returnToLogin()">
+        <span>🔄</span> <span>Switch Group</span>
+      </button>
+    </div>
+
+    <div id="reopenedNotice" class="hidden" style="background:var(--peach-bg); border:1.5px solid var(--peach-border); color:var(--peach-text); padding:12px 16px; border-radius:12px; font-size:13.5px; font-weight:600; margin-bottom:16px;">
+      ✏️ Your teacher reopened your submission. Edit what is needed below and submit again.
+    </div>
+
+    <div class="progress-header">
+      <span>📊 Investigation progress</span>
+      <span id="progressText">0/8 answered</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+    <!-- Business 1 -->
+    <div class="biz-box biz-1">
+      <h3 id="biz1Title">Business 1</h3>
+      <div id="biz1Questions"></div>
+    </div>
+
+    <!-- Business 2 -->
+    <div class="biz-box biz-2">
+      <h3 id="biz2Title">Business 2</h3>
+      <div id="biz2Questions"></div>
+    </div>
+
+    <!-- Group Findings & Presenters -->
+    <div style="margin-bottom: 16px;">
+      <label class="field-label">💡 Our Group's Findings — What did you discover about the two businesses?</label>
+      <textarea id="findingsInput" placeholder="Compare prices, services, or special offers you discovered..."></textarea>
+    </div>
+
+    <div style="margin-bottom: 16px;">
+      <label class="field-label">🎤 Group Members / Presenters (All 6–7 names & roles)</label>
+      <input type="text" id="presentersInput" placeholder="e.g., Alex (Leader), Mia (Recorder), Lucas, Chloe, Ethan, Zoe" />
+    </div>
+
+    <button class="btn-primary" id="submitBtn" onclick="submitReport()">
+      <span>🔒</span> <span>Lock & Submit Final Report</span>
+    </button>
+    <div id="submitError" class="error-msg"></div>
+  </div>
+
+  <!-- VIEW 3: LOCKED / COMPLETED + REQUEST TO EDIT + LANDSCAPE PNG GENERATOR -->
+  <div id="completedView" class="card hidden">
+    <div class="status-screen">
+      <div class="check-circle">✓</div>
+      <h2 style="margin:0 0 6px;">Investigation Completed!</h2>
+      <p style="margin:0; font-weight:600;" id="compClassGroup"></p>
+      <p style="color:var(--mint-text); font-weight:700; margin:6px 0;">Successfully submitted</p>
+      <p style="color:var(--text-muted); font-size:14px;">Your group's investigation report has been recorded.</p>
+
+      <div class="lock-banner">
+        <strong>🔒 Submission locked</strong>
+        <p style="margin:6px 0 12px;">Download your landscape report below for your oral presentation, or request permission from your teacher if you need to make edits.</p>
+
+        <div class="action-row">
+          <button class="btn-primary" style="width:auto; margin-top:0; padding:12px 22px;" onclick="downloadPNG()">
+            <span>📥</span> <span>Download Landscape Report (PNG)</span>
+          </button>
+          <button class="btn-secondary" id="requestEditBtn" onclick="requestToEdit()">
+            <span>✏️</span> <span id="requestEditText">Request to Edit</span>
+          </button>
+          <button class="btn-sm" style="border-radius:26px; padding:12px 18px;" onclick="returnToLogin()">
+            <span>🔄</span> <span>Switch Group</span>
+          </button>
+        </div>
+        <div id="editRequestStatus" class="success-msg"></div>
+      </div>
+    </div>
+
+    <!-- Landscape Poster Preview -->
+    <div class="report-wrapper">
+      <div id="landscapeReport">
+        <div class="report-header">
+          <h2>THE GREAT CLEANING BUSINESS FAIR</h2>
+          <div class="report-badge" id="repBadge">INVESTIGATION REPORT</div>
+        </div>
+        <div class="report-cols">
+          <div class="report-col left" id="repCol1"></div>
+          <div class="report-col right" id="repCol2"></div>
+        </div>
+        <div class="report-findings">
+          <strong style="display:block; margin-bottom:6px; color:#6b21a8;">OUR GROUP'S FINDINGS</strong>
+          <div id="repFindings" style="font-size:14px; line-height:1.5;"></div>
+        </div>
+        <div class="report-footer">
+          <span id="repGroupFooter">Group: —</span>
+          <span id="repPresentersFooter">Presenters: —</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 4: TEACHER CONTROL CENTER -->
+  <div id="teacherView" class="card hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <h2 style="margin:0;">🔍 Investigation Control Center</h2>
+        <small style="color:var(--text-muted);">Monitor submissions, reopen edit requests, edit/print worksheets, manage classes & passwords</small>
+      </div>
+      <button class="btn-sm" onclick="returnToLogin()">
+        <span>🚪</span> <span>Exit Teacher View</span>
+      </button>
+    </div>
+
+    <!-- Teacher Navigation Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" id="tabMonitorBtn" onclick="switchTeacherTab('monitor')">
+        <span>📊</span> <span>Live Monitor & Grading</span>
+      </button>
+      <button class="tab-btn" id="tabQuestionsBtn" onclick="switchTeacherTab('questions')">
+        <span>📝</span> <span>Edit & Print Worksheets</span>
+      </button>
+      <button class="tab-btn" id="tabSettingsBtn" onclick="switchTeacherTab('settings')">
+        <span>⚙️</span> <span>Manage Classes & Passwords</span>
+      </button>
+    </div>
+
+    <!-- SUB-TAB A: LIVE MONITOR & GRADING -->
+    <div id="teacherMonitorTab">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:12px; margin-bottom:16px; flex-wrap:wrap;">
+        <div style="flex:1; min-width:200px;">
+          <label class="field-label">🏫 Select Class</label>
+          <select id="teacherClassSelect" onchange="loadTeacherDashboard()"></select>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-sm" onclick="exportClassCSV()">
+            <span>📤</span> <span>Export Results (CSV)</span>
+          </button>
+          <button class="btn-sm" style="color:#be123c;" onclick="resetEntireClass()">
+            <span>🗑️</span> <span>Reset Class</span>
+          </button>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px; text-align:center; background:#f8fafc; border:1.5px solid var(--border); padding:16px; border-radius:14px;">
+        <div><small>Total Groups</small><div style="font-size:24px; font-weight:700;">4</div></div>
+        <div><small>Submitted</small><div id="statSubmitted" style="font-size:24px; font-weight:700; color:var(--mint-text);">0</div></div>
+        <div><small>Pending / Editing</small><div id="statPending" style="font-size:24px; font-weight:700; color:var(--peach-text);">4</div></div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Group</th>
+            <th>Status</th>
+            <th>Score</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="teacherTableBody"></tbody>
+      </table>
+
+      <!-- Inspect & Grade Box -->
+      <div id="inspectBox" class="hidden" style="margin-top:20px; padding:20px; background:#f8fafc; border:1.5px solid var(--border); border-radius:14px;">
+        <h3 id="inspectTitle" style="margin-top:0;"></h3>
+        <div id="inspectContent" style="font-size:14px; line-height:1.6;"></div>
+        <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border); display:flex; align-items:center; gap:10px;">
+          <label style="font-weight:600; font-size:14px;">📝 Score (out of 20):</label>
+          <input type="number" id="gradeScoreInput" min="0" max="20" style="width:100px; padding:8px 12px;" placeholder="e.g. 18" />
+          <button class="btn-sm" style="background:#c7d2fe; color:#312e81; border-color:#a5b4fc;" onclick="saveGrade()">
+            <span>💾</span> <span>Save Score</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB-TAB B: EDIT, DOWNLOAD & PRINT WORKSHEETS PER GROUP -->
+    <div id="teacherQuestionsTab" class="hidden">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:12px; margin-bottom:18px; flex-wrap:wrap;">
+        <div style="flex:1; min-width:200px;">
+          <label class="field-label">👥 Select Group Worksheet to Edit or Print</label>
+          <select id="questionGroupSelect" onchange="renderQuestionEditor()">
+            <option value="Group 1">Group 1</option>
+            <option value="Group 2">Group 2</option>
+            <option value="Group 3">Group 3</option>
+            <option value="Group 4">Group 4</option>
+          </select>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn-sm" style="background:var(--primary-pastel); border-color:#93c5fd; color:var(--primary-text); padding:10px 14px;" onclick="downloadBlankWorksheetPNG()">
+            <span>📥</span> <span>Download Worksheet (PNG)</span>
+          </button>
+          <button class="btn-sm" style="background:var(--lavender-bg); border-color:var(--lavender-border); color:var(--lavender-text); padding:10px 14px;" onclick="printBlankWorksheet()">
+            <span>🖨️</span> <span>Print Worksheet</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Editable Business 1 Questions -->
+      <div class="biz-box biz-1">
+        <label class="field-label">🏢 Business 1 Heading</label>
+        <input type="text" id="editBiz1Title" style="background:#ffffff; margin-bottom:14px;" />
+        <label class="field-label">Questions for Business 1</label>
+        <div id="editBiz1List"></div>
+        <button type="button" class="btn-sm" onclick="addQuestionRow('b1')">
+          <span>➕</span> <span>Add Question</span>
+        </button>
+      </div>
+
+      <!-- Editable Business 2 Questions -->
+      <div class="biz-box biz-2">
+        <label class="field-label">🏢 Business 2 Heading</label>
+        <input type="text" id="editBiz2Title" style="background:#ffffff; margin-bottom:14px;" />
+        <label class="field-label">Questions for Business 2</label>
+        <div id="editBiz2List"></div>
+        <button type="button" class="btn-sm" onclick="addQuestionRow('b2')">
+          <span>➕</span> <span>Add Question</span>
+        </button>
+      </div>
+
+      <button class="btn-primary" style="margin-top:6px;" onclick="saveQuestionsToFirebase()">
+        <span>💾</span> <span>Save Questions to Firebase</span>
+      </button>
+      <div id="questionsStatusMsg" class="success-msg"></div>
+
+      <!-- Live Printable & Downloadable Paper Backup Preview -->
+      <div style="margin-top:26px;">
+        <label class="field-label">📄 Paper Backup Preview (Download PNG or Print above)</label>
+        <div class="report-wrapper">
+          <div id="printableWorksheetArea" class="printable-sheet">
+            <div class="report-header">
+              <h2>THE GREAT CLEANING BUSINESS FAIR</h2>
+              <div class="report-badge" id="printBadge">GROUP 1 — INVESTIGATION WORKSHEET</div>
+            </div>
+            <div class="report-cols">
+              <div class="report-col left" id="printCol1"></div>
+              <div class="report-col right" id="printCol2"></div>
+            </div>
+            <div class="report-findings">
+              <strong style="display:block; margin-bottom:6px; color:#6b21a8;">OUR GROUP'S FINDINGS — What did you discover about the two businesses?</strong>
+              <div class="blank-line"></div>
+              <div class="blank-line"></div>
+            </div>
+            <div class="report-footer">
+              <span id="printGroupFooter">Class: ____________ | Group: Group 1</span>
+              <span>Members / Presenters: __________________________________________</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB-TAB C: MANAGE CLASSES & PASSWORDS -->
+    <div id="teacherSettingsTab" class="hidden">
+      <!-- Add / Activate / Deactivate / Remove Classes -->
+      <div style="background:#f8fafc; padding:18px; border-radius:14px; border:1.5px solid var(--border); margin-bottom:20px;">
+        <h3 style="margin:0 0 6px; font-size:16px;">🏫 Manage Classes (Activate / Deactivate)</h3>
+        <small style="color:var(--text-muted); display:block; margin-bottom:12px;">Only <strong>Active</strong> classes appear on the student login screen so students cannot pick the wrong class.</small>
+        <div id="classListContainer" style="margin-bottom:14px;"></div>
+        <div style="display:flex; gap:10px;">
+          <input type="text" id="newClassInput" placeholder="Enter new class name (e.g., Class 904)" onkeydown="if(event.key==='Enter') addNewClass()" />
+          <button type="button" id="addClassBtn" class="btn-sm" style="background:#c7d2fe; color:#312e81; border-color:#a5b4fc; padding:0 18px; border-radius:24px; white-space:nowrap;" onclick="addNewClass()">
+            <span>➕</span> <span>Add Class</span>
+          </button>
+        </div>
+        <div id="classStatusMsg" class="success-msg"></div>
+      </div>
+
+      <!-- Update Group Passwords Per Class & Teacher PIN -->
+      <div style="background:#f8fafc; padding:18px; border-radius:14px; border:1.5px solid var(--border);">
+        <h3 style="margin:0 0 12px; font-size:16px;">🔑 Update Group Access Codes (Per Class)</h3>
+        <div style="margin-bottom: 16px;">
+          <label class="field-label">🏫 Select Class to Edit Passwords</label>
+          <select id="settingsClassSelect" onchange="renderPasswordFieldsForSelectedClass()"></select>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:16px;">
+          <div>
+            <label class="field-label">👥 Group 1 Code</label>
+            <input type="text" id="pwGroup1" />
+          </div>
+          <div>
+            <label class="field-label">👥 Group 2 Code</label>
+            <input type="text" id="pwGroup2" />
+          </div>
+          <div>
+            <label class="field-label">👥 Group 3 Code</label>
+            <input type="text" id="pwGroup3" />
+          </div>
+          <div>
+            <label class="field-label">👥 Group 4 Code</label>
+            <input type="text" id="pwGroup4" />
+          </div>
+        </div>
+
+        <div style="border-top: 1px solid var(--border); padding-top: 14px; margin-bottom:14px;">
+          <label class="field-label">👩‍🏫 Teacher Control Center PIN (Global)</label>
+          <input type="text" id="pwTeacher" />
+        </div>
+
+        <button class="btn-primary" style="margin-top:6px;" onclick="saveSettingsToFirebase()">
+          <span>💾</span> <span>Save Passwords & Settings</span>
+        </button>
+        <div id="settingsStatusMsg" class="success-msg"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- IN-PAGE CUSTOM MODAL (KEEPS FULLSCREEN ACTIVE) -->
+<div id="customModal" class="modal-backdrop hidden">
+  <div class="modal-card">
+    <h3 id="modalTitle">Notice</h3>
+    <p id="modalMessage"></p>
+    <input type="password" id="modalInput" class="hidden" placeholder="Enter PIN..." onkeydown="if(event.key==='Enter') document.getElementById('modalConfirmBtn').click()" />
+    <div class="modal-actions">
+      <button type="button" id="modalCancelBtn" class="modal-btn modal-btn-cancel">Cancel</button>
+      <button type="button" id="modalConfirmBtn" class="modal-btn modal-btn-confirm">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- FIREBASE SDK & APP LOGIC -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import {
+    getFirestore, doc, getDoc, setDoc, updateDoc, runTransaction, collection, onSnapshot, deleteDoc
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  // =========================================================================
+  // 1. YOUR FIREBASE PROJECT CONFIG
+  // =========================================================================
+  const firebaseConfig = {
+    apiKey: "AIzaSyBslNe1meaEBlfhQoeVql6sJfdKDRRUGOQ",
+    authDomain: "cleaning-business-fair-6692d.firebaseapp.com",
+    projectId: "cleaning-business-fair-6692d",
+    storageBucket: "cleaning-business-fair-6692d.firebasestorage.app",
+    messagingSenderId: "732623483603",
+    appId: "1:732623483603:web:c2d2f6db9c118c9ab55a26",
+    measurementId: "G-J209PPSK64"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // =========================================================================
+  // IN-PAGE MODAL HELPERS (PREVENTS FULLSCREEN EXIT)
+  // =========================================================================
+  function showModal({ title, message, showInput = false, showCancel = false, confirmText = "OK" }) {
+    return new Promise((resolve) => {
+      const backdrop = document.getElementById("customModal");
+      const titleEl = document.getElementById("modalTitle");
+      const msgEl = document.getElementById("modalMessage");
+      const inputEl = document.getElementById("modalInput");
+      const cancelBtn = document.getElementById("modalCancelBtn");
+      const confirmBtn = document.getElementById("modalConfirmBtn");
+
+      titleEl.textContent = title;
+      msgEl.textContent = message;
+      inputEl.value = "";
+      inputEl.classList.toggle("hidden", !showInput);
+      cancelBtn.classList.toggle("hidden", !showCancel);
+      confirmBtn.textContent = confirmText;
+
+      backdrop.classList.remove("hidden");
+      if (showInput) setTimeout(() => inputEl.focus(), 50);
+
+      const cleanup = (result) => {
+        backdrop.classList.add("hidden");
+        confirmBtn.onclick = null;
+        cancelBtn.onclick = null;
+        resolve(result);
+      };
+
+      confirmBtn.onclick = () => cleanup(showInput ? inputEl.value : true);
+      cancelBtn.onclick = () => cleanup(showInput ? null : false);
+    });
+  }
+
+  const modalAlert = (message, title = "Notice") => showModal({ title, message, showCancel: false, confirmText: "OK" });
+  const modalConfirm = (message, title = "Please Confirm") => showModal({ title, message, showCancel: true, confirmText: "Confirm" });
+  const modalPrompt = (message, title = "Authentication Required") => showModal({ title, message, showInput: true, showCancel: true, confirmText: "Enter" });
+
+  // =========================================================================
+  // 2. DYNAMIC SETTINGS & DEFAULT INVESTIGATION QUESTIONS (SYNCED WITH FIREBASE)
+  // =========================================================================
+  const DEFAULT_GROUP_PASSWORDS = {
+    "Group 1": "clean101",
+    "Group 2": "sparkle202",
+    "Group 3": "shine303",
+    "Group 4": "fresh404"
+  };
+
+  const DEFAULT_INVESTIGATION_DATA = {
+    "Group 1": {
+      biz1: {
+        title: "🏢 Business 1 — Visit GROUP 2",
+        questions: [
+          "What is the business name?",
+          "What are three cleaning services they offer?",
+          "What is their company slogan?",
+          "Who is their contact person?"
+        ]
+      },
+      biz2: {
+        title: "🏢 Business 2 — Visit GROUP 3",
+        questions: [
+          "What is the business name?",
+          "What is their most expensive service, and how much does it cost?",
+          "What is their cheapest service, and how much does it cost?",
+          "Do they offer any discounts?"
+        ]
+      }
+    },
+    "Group 2": {
+      biz1: {
+        title: "🏢 Business 1 — Visit GROUP 3",
+        questions: [
+          "What is the business name?",
+          "What are their business hours?",
+          "What is their company slogan?",
+          "Who is their contact person?"
+        ]
+      },
+      biz2: {
+        title: "🏢 Business 2 — Visit GROUP 4",
+        questions: [
+          "What is the business name?",
+          "What are three cleaning services they offer?",
+          "What is their most popular service?",
+          "Do they have a special offer?"
+        ]
+      }
+    },
+    "Group 3": {
+      biz1: {
+        title: "🏢 Business 1 — Visit GROUP 4",
+        questions: [
+          "What is the business name?",
+          "What is their most expensive service, and how much does it cost?",
+          "What is their cheapest service, and how much does it cost?",
+          "Who is their contact person?"
+        ]
+      },
+      biz2: {
+        title: "🏢 Business 2 — Visit GROUP 1",
+        questions: [
+          "What is the business name?",
+          "What are three cleaning services they offer?",
+          "What is their most popular service?",
+          "What are their business hours?"
+        ]
+      }
+    },
+    "Group 4": {
+      biz1: {
+        title: "🏢 Business 1 — Visit GROUP 1",
+        questions: [
+          "What is the business name?",
+          "What is their most expensive service, and how much does it cost?",
+          "What is their cheapest service, and how much does it cost?",
+          "Do they offer any discounts?"
+        ]
+      },
+      biz2: {
+        title: "🏢 Business 2 — Visit GROUP 2",
+        questions: [
+          "What is the business name?",
+          "What are their business hours?",
+          "What is their most popular service?",
+          "What is their company slogan?"
+        ]
+      }
+    }
+  };
+
+  let appSettings = {
+    classes: ["Class 901", "Class 902", "Class 903"],
+    activeClasses: {
+      "Class 901": true,
+      "Class 902": true,
+      "Class 903": true
+    },
+    classPasswords: {
+      "Class 901": { "Group 1": "clean101", "Group 2": "sparkle202", "Group 3": "shine303", "Group 4": "fresh404" },
+      "Class 902": { "Group 1": "clean201", "Group 2": "sparkle202", "Group 3": "shine203", "Group 4": "fresh204" },
+      "Class 903": { "Group 1": "clean301", "Group 2": "sparkle302", "Group 3": "shine303", "Group 4": "fresh304" }
+    },
+    investigationData: JSON.parse(JSON.stringify(DEFAULT_INVESTIGATION_DATA)),
+    teacherPin: "admin2026"
+  };
+
+  const settingsDocRef = doc(db, "config", "appSettings");
+
+  function isClassActive(clsName) {
+    if (!appSettings.activeClasses || appSettings.activeClasses[clsName] === undefined) return true;
+    return appSettings.activeClasses[clsName] === true;
+  }
+
+  function getPasswordsForClass(clsName) {
+    return (appSettings.classPasswords && appSettings.classPasswords[clsName])
+      ? appSettings.classPasswords[clsName]
+      : { ...DEFAULT_GROUP_PASSWORDS };
+  }
+
+  function getGroupQuestions(groupName) {
+    return (appSettings.investigationData && appSettings.investigationData[groupName])
+      ? appSettings.investigationData[groupName]
+      : DEFAULT_INVESTIGATION_DATA[groupName];
+  }
+
+  function populateClassDropdowns() {
+    const activeOnly = appSettings.classes.filter(c => isClassActive(c));
+    const studentSelect = document.getElementById("classSelect");
+    const teacherSelect = document.getElementById("teacherClassSelect");
+    const settingsSelect = document.getElementById("settingsClassSelect");
+
+    const prevStudent = studentSelect.value;
+    const prevTeacher = teacherSelect.value;
+    const prevSettings = settingsSelect.value;
+
+    if (activeOnly.length === 0) {
+      studentSelect.innerHTML = `<option value="">No active classes available</option>`;
+    } else {
+      studentSelect.innerHTML = activeOnly.map(c => `<option value="${c}">${c}</option>`).join("");
+      if (activeOnly.includes(prevStudent)) studentSelect.value = prevStudent;
+    }
+
+    const allOptionsHTML = appSettings.classes.map(c => `<option value="${c}">${c}${isClassActive(c) ? "" : " (Inactive)"}</option>`).join("");
+    teacherSelect.innerHTML = allOptionsHTML;
+    settingsSelect.innerHTML = allOptionsHTML;
+
+    if (appSettings.classes.includes(prevTeacher)) teacherSelect.value = prevTeacher;
+    if (appSettings.classes.includes(prevSettings)) settingsSelect.value = prevSettings;
+  }
+
+  populateClassDropdowns();
+
+  onSnapshot(settingsDocRef, (snap) => {
+    if (snap.exists()) {
+      const data = snap.data();
+      appSettings = {
+        ...appSettings,
+        ...data,
+        classes: Array.isArray(data.classes) && data.classes.length > 0 ? data.classes : appSettings.classes,
+        activeClasses: { ...appSettings.activeClasses, ...(data.activeClasses || {}) },
+        classPasswords: { ...appSettings.classPasswords, ...(data.classPasswords || {}) },
+        investigationData: data.investigationData
+          ? { ...DEFAULT_INVESTIGATION_DATA, ...data.investigationData }
+          : appSettings.investigationData
+      };
+    }
+    populateClassDropdowns();
+    renderSettingsUI();
+    if (!document.getElementById("teacherQuestionsTab").classList.contains("hidden")) {
+      renderQuestionEditor();
+    }
+  }, (err) => {
+    console.error("Settings sync error:", err);
+  });
+
+  let currentClass = "Class 901";
+  let currentGroup = "Group 1";
+  let currentClassRecords = {};
+  let inspectingDocId = null;
+  let unsubscribeCompletedDoc = null;
+
+  // =========================================================================
+  // FULLSCREEN & VIEW NAVIGATION (PRESERVES FULLSCREEN)
+  // =========================================================================
+  window.toggleFullscreen = () => {
+    const elem = document.documentElement;
+    if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+      if (elem.requestFullscreen) elem.requestFullscreen();
+      else if (elem.webkitRequestFullscreen) elem.webkitRequestFullscreen();
+    } else {
+      if (document.exitFullscreen) document.exitFullscreen();
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    }
+  };
+
+  const updateFullscreenLabel = () => {
+    const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+    document.getElementById("fsIcon").textContent = isFs ? "🗗" : "⛶";
+    document.getElementById("fsText").textContent = isFs ? "Exit Fullscreen" : "Fullscreen";
+  };
+  document.addEventListener("fullscreenchange", updateFullscreenLabel);
+  document.addEventListener("webkitfullscreenchange", updateFullscreenLabel);
+
+  window.returnToLogin = () => {
+    if (unsubscribeCompletedDoc) { unsubscribeCompletedDoc(); unsubscribeCompletedDoc = null; }
+    if (unsubscribeTeacher) { unsubscribeTeacher(); unsubscribeTeacher = null; }
+    document.getElementById("worksheetView").classList.add("hidden");
+    document.getElementById("completedView").classList.add("hidden");
+    document.getElementById("teacherView").classList.add("hidden");
+    document.getElementById("loginView").classList.remove("hidden");
+    document.getElementById("groupCodeInput").value = "";
+    document.getElementById("loginError").textContent = "";
+    const startBtn = document.getElementById("startBtn");
+    startBtn.disabled = false;
+    startBtn.innerHTML = "<span>🚀</span> <span>Start Investigation</span>";
+  };
+
+  window.selectGroup = (el) => {
+    document.querySelectorAll(".group-option").forEach(opt => {
+      opt.classList.remove("active");
+      opt.querySelector("span:last-child").textContent = "";
+    });
+    el.classList.add("active");
+    el.querySelector("span:last-child").textContent = "✓";
+    currentGroup = el.dataset.group;
+  };
+
+  // =========================================================================
+  // 3. STUDENT LOGIN & CHECK EXISTING FIREBASE LOCK / PRE-FILL IF REOPENED
+  // =========================================================================
+  window.startInvestigation = async () => {
+    const errorEl = document.getElementById("loginError");
+    errorEl.textContent = "";
+
+    currentClass = document.getElementById("classSelect").value;
+    if (!currentClass) {
+      errorEl.textContent = "⚠️ No active class selected. Please ask your teacher to activate your class.";
+      return;
+    }
+
+    const code = document.getElementById("groupCodeInput").value.trim();
+    const classPwMap = getPasswordsForClass(currentClass);
+
+    if (code !== classPwMap[currentGroup]) {
+      errorEl.textContent = `⚠️ Incorrect access code for ${currentClass} (${currentGroup}). Please check with your Official Recorder.`;
+      return;
+    }
+
+    const startBtn = document.getElementById("startBtn");
+    startBtn.disabled = true;
+    startBtn.innerHTML = "<span>⏳</span> <span>Checking group status...</span>";
+
+    try {
+      const docId = `${currentClass}_${currentGroup}`.replace(/\s+/g, "_");
+      const docRef = doc(db, "investigations", docId);
+      const docSnap = await getDoc(docRef);
+
+      if (docSnap.exists() && docSnap.data().locked) {
+        renderCompletedReport(docSnap.data());
+      } else {
+        const existingData = docSnap.exists() ? docSnap.data() : null;
+        renderWorksheet(existingData);
+      }
+    } catch (err) {
+      console.error(err);
+      errorEl.textContent = "⚠️ Firebase connection error. Verify your Firestore rules are published.";
+      startBtn.disabled = false;
+      startBtn.innerHTML = "<span>🚀</span> <span>Start Investigation</span>";
+    }
+  };
+
+  // =========================================================================
+  // 4. RENDER WORKSHEET (DYNAMIC QUESTIONS + PRE-FILLED IF REOPENED)
+  // =========================================================================
+  function renderWorksheet(existingData = null) {
+    document.getElementById("loginView").classList.add("hidden");
+    document.getElementById("completedView").classList.add("hidden");
+    document.getElementById("worksheetView").classList.remove("hidden");
+
+    const submitBtn = document.getElementById("submitBtn");
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = "<span>🔒</span> <span>Lock & Submit Final Report</span>";
+
+    const data = getGroupQuestions(currentGroup);
+    document.getElementById("wsHeaderTitle").textContent = `📝 ${currentGroup} — Investigation Worksheet`;
+    document.getElementById("wsSubTitle").textContent = `${currentClass} • Official Recorder Mode`;
+
+    document.getElementById("biz1Title").textContent = data.biz1.title;
+    document.getElementById("biz2Title").textContent = data.biz2.title;
+
+    const buildInputs = (questions, prefix, savedList = []) => questions.map((q, idx) => {
+      // Match saved answer by question text first, then fallback to index
+      const matched = savedList.find(item => item.q === q) || savedList[idx];
+      const savedVal = (matched && matched.a) ? matched.a.replace(/"/g, "&quot;") : "";
+      const safeQ = q.replace(/"/g, "&quot;");
+      return `
+        <div class="q-item">
+          <label>${idx + 1}. ${q}</label>
+          <input type="text" class="ans-input" data-prefix="${prefix}" data-q="${safeQ}" value="${savedVal}" placeholder="Type your answer here" oninput="updateProgress()" />
+        </div>
+      `;
+    }).join("");
+
+    document.getElementById("biz1Questions").innerHTML = buildInputs(
+      data.biz1.questions, "b1", existingData ? existingData.biz1Answers : []
+    );
+    document.getElementById("biz2Questions").innerHTML = buildInputs(
+      data.biz2.questions, "b2", existingData ? existingData.biz2Answers : []
+    );
+
+    document.getElementById("findingsInput").value = existingData ? (existingData.findings || "") : "";
+    document.getElementById("presentersInput").value = existingData ? (existingData.presenters || "") : "";
+
+    const noticeEl = document.getElementById("reopenedNotice");
+    noticeEl.classList.toggle("hidden", !existingData);
+
+    updateProgress();
+  }
+
+  window.updateProgress = () => {
+    const inputs = document.querySelectorAll(".ans-input");
+    const total = inputs.length;
+    const filled = Array.from(inputs).filter(i => i.value.trim().length > 0).length;
+    document.getElementById("progressText").textContent = `${filled}/${total} answered`;
+    document.getElementById("progressFill").style.width = total > 0 ? `${(filled / total) * 100}%` : "0%";
+  };
+
+  window.submitReport = async () => {
+    const errorEl = document.getElementById("submitError");
+    errorEl.textContent = "";
+
+    const inputs = Array.from(document.querySelectorAll(".ans-input"));
+    const unanswered = inputs.some(i => !i.value.trim());
+    const findings = document.getElementById("findingsInput").value.trim();
+    const presenters = document.getElementById("presentersInput").value.trim();
+
+    if (unanswered || !findings || !presenters) {
+      errorEl.textContent = `⚠️ Please complete all ${inputs.length} questions, your group's findings, and presenter names.`;
+      return;
+    }
+
+    const confirmed = await modalConfirm(
+      "Once submitted, your group's report will be locked. You can still request to edit later if needed.",
+      "Lock & Submit Final Report?"
+    );
+    if (!confirmed) return;
+
+    const submitBtn = document.getElementById("submitBtn");
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = "<span>⏳</span> <span>Locking & Saving to Firebase...</span>";
+
+    const docId = `${currentClass}_${currentGroup}`.replace(/\s+/g, "_");
+    const docRef = doc(db, "investigations", docId);
+    const groupQData = getGroupQuestions(currentGroup);
+
+    const payload = {
+      className: currentClass,
+      groupName: currentGroup,
+      biz1Title: groupQData.biz1.title.replace("🏢 ", ""),
+      biz2Title: groupQData.biz2.title.replace("🏢 ", ""),
+      biz1Answers: inputs.filter(i => i.dataset.prefix === "b1").map(i => ({ q: i.dataset.q, a: i.value.trim() })),
+      biz2Answers: inputs.filter(i => i.dataset.prefix === "b2").map(i => ({ q: i.dataset.q, a: i.value.trim() })),
+      findings,
+      presenters,
+      score: null,
+      locked: true,
+      editRequested: false,
+      submittedAt: new Date().toISOString()
+    };
+
+    try {
+      await runTransaction(db, async (transaction) => {
+        const existingDoc = await transaction.get(docRef);
+        if (existingDoc.exists() && existingDoc.data().locked) {
+          throw new Error("ALREADY_SUBMITTED");
+        }
+        if (existingDoc.exists() && existingDoc.data().score !== undefined) {
+          payload.score = existingDoc.data().score;
+        }
+        transaction.set(docRef, payload);
+      });
+
+      renderCompletedReport(payload);
+    } catch (err) {
+      if (err.message === "ALREADY_SUBMITTED") {
+        const latest = await getDoc(docRef);
+        await modalAlert("Another teammate just submitted your group's report! Loading the locked report.", "Already Submitted");
+        renderCompletedReport(latest.data());
+      } else {
+        console.error(err);
+        errorEl.textContent = "⚠️ Submission failed. Check your internet connection and try again.";
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = "<span>🔒</span> <span>Lock & Submit Final Report</span>";
+      }
+    }
+  };
+
+  function renderCompletedReport(data) {
+    document.getElementById("loginView").classList.add("hidden");
+    document.getElementById("worksheetView").classList.add("hidden");
+    document.getElementById("completedView").classList.remove("hidden");
+
+    document.getElementById("compClassGroup").textContent = `${data.className} — ${data.groupName}`;
+    document.getElementById("repBadge").textContent = `${data.className.toUpperCase()} • ${data.groupName.toUpperCase()} REPORT`;
+
+    const formatCol = (title, items) => `
+      <h4>${title}</h4>
+      ${items.map((item, idx) => `
+        <div class="report-qa">
+          <strong>${idx + 1}. ${item.q}</strong>
+          <span>${item.a}</span>
+        </div>
+      `).join("")}
+    `;
+
+    document.getElementById("repCol1").innerHTML = formatCol(data.biz1Title, data.biz1Answers);
+    document.getElementById("repCol2").innerHTML = formatCol(data.biz2Title, data.biz2Answers);
+    document.getElementById("repFindings").textContent = data.findings;
+    document.getElementById("repGroupFooter").textContent = `Investigation Team: ${data.groupName} (${data.className})`;
+    document.getElementById("repPresentersFooter").textContent = `Presenters: ${data.presenters}`;
+
+    if (unsubscribeCompletedDoc) unsubscribeCompletedDoc();
+    const docId = `${data.className}_${data.groupName}`.replace(/\s+/g, "_");
+    unsubscribeCompletedDoc = onSnapshot(doc(db, "investigations", docId), (snap) => {
+      if (!snap.exists()) return;
+      const liveData = snap.data();
+
+      if (liveData.locked === false) {
+        unsubscribeCompletedDoc();
+        unsubscribeCompletedDoc = null;
+        renderWorksheet(liveData);
+        return;
+      }
+
+      const reqBtn = document.getElementById("requestEditBtn");
+      const reqText = document.getElementById("requestEditText");
+      const statusEl = document.getElementById("editRequestStatus");
+
+      if (liveData.editRequested) {
+        reqBtn.disabled = true;
+        reqText.textContent = "Edit Request Sent";
+        statusEl.textContent = "⏳ Waiting for your teacher to reopen your worksheet...";
+      } else {
+        reqBtn.disabled = false;
+        reqText.textContent = "Request to Edit";
+        statusEl.textContent = "";
+      }
+    });
+  }
+
+  window.requestToEdit = async () => {
+    const confirmed = await modalConfirm(
+      "Send an edit request to your teacher? Your previous answers will be kept so you only need to change what is needed.",
+      "Request to Edit Submission"
+    );
+    if (!confirmed) return;
+
+    const docId = `${currentClass}_${currentGroup}`.replace(/\s+/g, "_");
+    try {
+      await updateDoc(doc(db, "investigations", docId), {
+        editRequested: true
+      });
+    } catch (err) {
+      console.error(err);
+      await modalAlert("Could not send edit request. Please check your connection.", "Error");
+    }
+  };
+
+  window.downloadPNG = async () => {
+    const reportEl = document.getElementById("landscapeReport");
+    const canvas = await html2canvas(reportEl, { scale: 2, backgroundColor: "#ffffff" });
+    const link = document.createElement("a");
+    link.download = `${currentClass}_${currentGroup}_Report.png`.replace(/\s+/g, "_");
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  };
+
+  // =========================================================================
+  // 5. TEACHER CONTROL CENTER (MONITOR, REOPEN REQUESTS, QUESTIONS, SETTINGS)
+  // =========================================================================
+  let unsubscribeTeacher = null;
+
+  window.openTeacherLogin = async () => {
+    const pin = await modalPrompt("Enter your Teacher PIN to open the Control Center:", "👩‍🏫 Teacher Control Center");
+    if (pin === null) return;
+    if (pin === appSettings.teacherPin) {
+      if (unsubscribeCompletedDoc) { unsubscribeCompletedDoc(); unsubscribeCompletedDoc = null; }
+      document.getElementById("loginView").classList.add("hidden");
+      document.getElementById("worksheetView").classList.add("hidden");
+      document.getElementById("completedView").classList.add("hidden");
+      document.getElementById("teacherView").classList.remove("hidden");
+      renderSettingsUI();
+      renderQuestionEditor();
+      loadTeacherDashboard();
+    } else {
+      await modalAlert("Invalid Teacher PIN. Please try again.", "Access Denied");
+    }
+  };
+
+  window.switchTeacherTab = (tab) => {
+    document.getElementById("teacherMonitorTab").classList.toggle("hidden", tab !== "monitor");
+    document.getElementById("teacherQuestionsTab").classList.toggle("hidden", tab !== "questions");
+    document.getElementById("teacherSettingsTab").classList.toggle("hidden", tab !== "settings");
+
+    document.getElementById("tabMonitorBtn").classList.toggle("active", tab === "monitor");
+    document.getElementById("tabQuestionsBtn").classList.toggle("active", tab === "questions");
+    document.getElementById("tabSettingsBtn").classList.toggle("active", tab === "settings");
+
+    if (tab === "questions") renderQuestionEditor();
+  };
+
+  window.loadTeacherDashboard = () => {
+    if (unsubscribeTeacher) unsubscribeTeacher();
+    const selectedClass = document.getElementById("teacherClassSelect").value;
+    const groups = ["Group 1", "Group 2", "Group 3", "Group 4"];
+
+    unsubscribeTeacher = onSnapshot(collection(db, "investigations"), (snapshot) => {
+      currentClassRecords = {};
+      snapshot.forEach(docSnap => {
+        const d = docSnap.data();
+        if (d.className === selectedClass) {
+          currentClassRecords[d.groupName] = { id: docSnap.id, ...d };
+        }
+      });
+
+      const submittedCount = Object.values(currentClassRecords).filter(r => r.locked).length;
+      document.getElementById("statSubmitted").textContent = submittedCount;
+      document.getElementById("statPending").textContent = 4 - submittedCount;
+
+      const tbody = document.getElementById("teacherTableBody");
+      tbody.innerHTML = groups.map(g => {
+        const rec = currentClassRecords[g];
+        if (rec) {
+          const scoreBadge = rec.score !== null && rec.score !== undefined ? `${rec.score}/20` : "—";
+          const statusHTML = rec.locked
+            ? `<span class="badge-sub">● Submitted</span>${rec.editRequested ? `<br><span class="badge-edit-req">🔔 ReOpen Request</span>` : ""}`
+            : `<span class="badge-pend">✏️ Reopened (Editing)</span>`;
+
+          return `
+            <tr>
+              <td><strong>${g}</strong><br><small style="color:var(--text-muted);">${rec.presenters}</small></td>
+              <td>${statusHTML}</td>
+              <td><strong>${scoreBadge}</strong></td>
+              <td style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="btn-sm" onclick='inspectGroup(${JSON.stringify(rec).replace(/'/g, "&#39;")})'>
+                  <span>👁️</span> <span>View & Grade</span>
+                </button>
+                ${rec.locked ? `
+                  <button class="btn-sm btn-reopen" onclick="reopenGroup('${rec.id}', '${g}')">
+                    <span>🔓</span> <span>ReOpen</span>
+                  </button>
+                ` : ""}
+              </td>
+            </tr>
+          `;
+        }
+        return `
+          <tr>
+            <td><strong>${g}</strong></td>
+            <td><span class="badge-pend">○ Pending</span></td>
+            <td>—</td>
+            <td><small style="color:#94a3b8;">⏳ Waiting...</small></td>
+          </tr>
+        `;
+      }).join("");
+    });
+  };
+
+  window.inspectGroup = (rec) => {
+    inspectingDocId = rec.id;
+    const box = document.getElementById("inspectBox");
+    box.classList.remove("hidden");
+    document.getElementById("inspectTitle").textContent = `📄 ${rec.className} — ${rec.groupName} Report`;
+    document.getElementById("gradeScoreInput").value = rec.score ?? "";
+    document.getElementById("inspectContent").innerHTML = `
+      <p><strong>${rec.biz1Title}:</strong><br>${rec.biz1Answers.map(x => `• ${x.q} <em>${x.a}</em>`).join("<br>")}</p>
+      <p><strong>${rec.biz2Title}:</strong><br>${rec.biz2Answers.map(x => `• ${x.q} <em>${x.a}</em>`).join("<br>")}</p>
+      <p><strong>Findings:</strong> ${rec.findings}</p>
+      <p><strong>Presenters:</strong> ${rec.presenters}</p>
+    `;
+  };
+
+  window.saveGrade = async () => {
+    if (!inspectingDocId) return;
+    const scoreVal = document.getElementById("gradeScoreInput").value;
+    await updateDoc(doc(db, "investigations", inspectingDocId), {
+      score: scoreVal === "" ? null : Number(scoreVal)
+    });
+    await modalAlert("Score saved successfully!", "Saved");
+  };
+
+  window.reopenGroup = async (docId, groupName) => {
+    const confirmed = await modalConfirm(
+      `ReOpen ${groupName}? Their previous answers will stay saved so they can edit only what is needed and resubmit.`,
+      "ReOpen Group Submission"
+    );
+    if (!confirmed) return;
+
+    await updateDoc(doc(db, "investigations", docId), {
+      locked: false,
+      editRequested: false
+    });
+    document.getElementById("inspectBox").classList.add("hidden");
+  };
+
+  window.resetEntireClass = async () => {
+    const selectedClass = document.getElementById("teacherClassSelect").value;
+    const confirmed = await modalConfirm(
+      `Reset ALL submissions for ${selectedClass}? This clears all group records for a fresh class session.`,
+      "Reset Entire Class"
+    );
+    if (!confirmed) return;
+
+    const records = Object.values(currentClassRecords);
+    for (const rec of records) {
+      await deleteDoc(doc(db, "investigations", rec.id));
+    }
+    document.getElementById("inspectBox").classList.add("hidden");
+  };
+
+  window.exportClassCSV = () => {
+    const selectedClass = document.getElementById("teacherClassSelect").value;
+    const rows = [["Class", "Group", "Presenters", "Score", "Business 1", "Business 2", "Findings", "Submitted At"]];
+    Object.values(currentClassRecords).forEach(r => {
+      const b1 = r.biz1Answers.map(x => `${x.q}: ${x.a}`).join(" | ");
+      const b2 = r.biz2Answers.map(x => `${x.q}: ${x.a}`).join(" | ");
+      rows.push([r.className, r.groupName, r.presenters, r.score ?? "", b1, b2, r.findings, r.submittedAt]);
+    });
+    const csvContent = "data:text/csv;charset=utf-8," + rows.map(e => e.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+    const link = document.createElement("a");
+    link.href = encodeURI(csvContent);
+    link.download = `${selectedClass}_Investigation_Results.csv`.replace(/\s+/g, "_");
+    link.click();
+  };
+
+  // =========================================================================
+  // 6. EDIT, ADD, REMOVE QUESTIONS + DOWNLOAD/PRINT WORKSHEET PER GROUP
+  // =========================================================================
+  function createQuestionRowHTML(prefix, value = "") {
+    const safeVal = value.replace(/"/g, "&quot;");
+    return `
+      <div class="q-edit-row">
+        <input type="text" class="q-edit-input-${prefix}" value="${safeVal}" placeholder="Enter investigation question..." oninput="updatePrintablePreview()" />
+        <button type="button" class="btn-del-q" title="Remove question" onclick="removeQuestionRow(this)">✕</button>
+      </div>
+    `;
+  }
+
+  window.renderQuestionEditor = () => {
+    const groupName = document.getElementById("questionGroupSelect").value;
+    const gData = getGroupQuestions(groupName);
+
+    document.getElementById("editBiz1Title").value = gData.biz1.title;
+    document.getElementById("editBiz2Title").value = gData.biz2.title;
+
+    document.getElementById("editBiz1List").innerHTML = gData.biz1.questions.map(q => createQuestionRowHTML("b1", q)).join("");
+    document.getElementById("editBiz2List").innerHTML = gData.biz2.questions.map(q => createQuestionRowHTML("b2", q)).join("");
+
+    document.getElementById("editBiz1Title").oninput = updatePrintablePreview;
+    document.getElementById("editBiz2Title").oninput = updatePrintablePreview;
+
+    updatePrintablePreview();
+  };
+
+  window.addQuestionRow = (prefix) => {
+    const listEl = document.getElementById(prefix === "b1" ? "editBiz1List" : "editBiz2List");
+    listEl.insertAdjacentHTML("beforeend", createQuestionRowHTML(prefix, ""));
+    updatePrintablePreview();
+  };
+
+  window.removeQuestionRow = (btn) => {
+    const row = btn.closest(".q-edit-row");
+    const parent = row.parentElement;
+    if (parent.children.length <= 1) {
+      modalAlert("Each business section must have at least 1 question.", "Minimum Reached");
+      return;
+    }
+    row.remove();
+    updatePrintablePreview();
+  };
+
+  window.updatePrintablePreview = () => {
+    const groupName = document.getElementById("questionGroupSelect").value;
+    const b1Title = document.getElementById("editBiz1Title").value.trim() || "Business 1";
+    const b2Title = document.getElementById("editBiz2Title").value.trim() || "Business 2";
+    const b1Qs = Array.from(document.querySelectorAll(".q-edit-input-b1")).map(i => i.value.trim()).filter(Boolean);
+    const b2Qs = Array.from(document.querySelectorAll(".q-edit-input-b2")).map(i => i.value.trim()).filter(Boolean);
+
+    document.getElementById("printBadge").textContent = `${groupName.toUpperCase()} — INVESTIGATION WORKSHEET`;
+    document.getElementById("printGroupFooter").textContent = `Class: ____________ | Team: ${groupName}`;
+
+    const formatBlankCol = (title, qs) => `
+      <h4>${title}</h4>
+      ${qs.map((q, idx) => `
+        <div class="report-qa">
+          <strong>${idx + 1}. ${q}</strong>
+          <div class="blank-line"></div>
+        </div>
+      `).join("")}
+    `;
+
+    document.getElementById("printCol1").innerHTML = formatBlankCol(b1Title, b1Qs);
+    document.getElementById("printCol2").innerHTML = formatBlankCol(b2Title, b2Qs);
+  };
+
+  window.saveQuestionsToFirebase = async () => {
+    const groupName = document.getElementById("questionGroupSelect").value;
+    const b1Title = document.getElementById("editBiz1Title").value.trim();
+    const b2Title = document.getElementById("editBiz2Title").value.trim();
+    const b1Qs = Array.from(document.querySelectorAll(".q-edit-input-b1")).map(i => i.value.trim()).filter(Boolean);
+    const b2Qs = Array.from(document.querySelectorAll(".q-edit-input-b2")).map(i => i.value.trim()).filter(Boolean);
+
+    if (!b1Title || !b2Title || b1Qs.length === 0 || b2Qs.length === 0) {
+      await modalAlert("Please ensure both business headings and at least one question per section are filled in.", "Incomplete Fields");
+      return;
+    }
+
+    const updatedInvestigationData = {
+      ...appSettings.investigationData,
+      [groupName]: {
+        biz1: { title: b1Title, questions: b1Qs },
+        biz2: { title: b2Title, questions: b2Qs }
+      }
+    };
+
+    try {
+      await setDoc(settingsDocRef, {
+        classes: appSettings.classes,
+        activeClasses: appSettings.activeClasses,
+        classPasswords: appSettings.classPasswords,
+        investigationData: updatedInvestigationData,
+        teacherPin: appSettings.teacherPin
+      }, { merge: true });
+
+      appSettings.investigationData = updatedInvestigationData;
+      updatePrintablePreview();
+
+      const msgEl = document.getElementById("questionsStatusMsg");
+      msgEl.className = "success-msg";
+      msgEl.textContent = `✅ Saved updated worksheet questions for ${groupName}! Students will see the changes immediately.`;
+      setTimeout(() => { msgEl.textContent = ""; }, 4000);
+    } catch (err) {
+      console.error("Failed to save questions:", err);
+      const msgEl = document.getElementById("questionsStatusMsg");
+      msgEl.className = "error-msg";
+      msgEl.textContent = `⚠️ Failed to save (${err.code || err.message}).`;
+    }
+  };
+
+  window.downloadBlankWorksheetPNG = async () => {
+    const groupName = document.getElementById("questionGroupSelect").value;
+    const sheetEl = document.getElementById("printableWorksheetArea");
+    const canvas = await html2canvas(sheetEl, { scale: 2, backgroundColor: "#ffffff" });
+    const link = document.createElement("a");
+    link.download = `${groupName}_Backup_Worksheet.png`.replace(/\s+/g, "_");
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  };
+
+  window.printBlankWorksheet = () => {
+    window.print();
+  };
+
+  // =========================================================================
+  // 7. MANAGE CLASSES (ACTIVATE/DEACTIVATE) & PER-CLASS PASSWORDS
+  // =========================================================================
+  window.renderPasswordFieldsForSelectedClass = () => {
+    const selectedCls = document.getElementById("settingsClassSelect").value;
+    const pw = getPasswordsForClass(selectedCls);
+    document.getElementById("pwGroup1").value = pw["Group 1"] || "";
+    document.getElementById("pwGroup2").value = pw["Group 2"] || "";
+    document.getElementById("pwGroup3").value = pw["Group 3"] || "";
+    document.getElementById("pwGroup4").value = pw["Group 4"] || "";
+    document.getElementById("pwTeacher").value = appSettings.teacherPin || "";
+  };
+
+  function renderSettingsUI() {
+    const container = document.getElementById("classListContainer");
+    if (!container) return;
+
+    container.innerHTML = appSettings.classes.map(cls => {
+      const active = isClassActive(cls);
+      const safeCls = cls.replace(/'/g, "\\'");
+      return `
+        <span class="class-chip ${active ? "active-class" : "inactive-class"}">
+          <span>${cls}</span>
+          <button type="button" onclick="toggleClassActive('${safeCls}')">
+            ${active ? "✅ Active" : "⏸️ Inactive"}
+          </button>
+          ${appSettings.classes.length > 1 ? `<button type="button" title="Remove class" onclick="removeClass('${safeCls}')">✕</button>` : ""}
+        </span>
+      `;
+    }).join("");
+
+    renderPasswordFieldsForSelectedClass();
+  }
+
+  window.toggleClassActive = async (clsName) => {
+    const statusEl = document.getElementById("classStatusMsg");
+    const nextState = !isClassActive(clsName);
+    const updatedActive = {
+      ...appSettings.activeClasses,
+      [clsName]: nextState
+    };
+
+    try {
+      await setDoc(settingsDocRef, {
+        classes: appSettings.classes,
+        activeClasses: updatedActive,
+        classPasswords: appSettings.classPasswords,
+        investigationData: appSettings.investigationData,
+        teacherPin: appSettings.teacherPin
+      }, { merge: true });
+
+      appSettings.activeClasses = updatedActive;
+      populateClassDropdowns();
+      renderSettingsUI();
+
+      statusEl.className = "success-msg";
+      statusEl.textContent = nextState
+        ? `✅ "${clsName}" is now Active on the student login screen.`
+        : `⏸️ "${clsName}" is now Deactivated (hidden from students).`;
+      setTimeout(() => { statusEl.textContent = ""; }, 3500);
+    } catch (err) {
+      console.error("Failed to toggle class:", err);
+      statusEl.className = "error-msg";
+      statusEl.textContent = `⚠️ Firebase Error (${err.code || err.message})`;
+    }
+  };
+
+  window.addNewClass = async () => {
+    const input = document.getElementById("newClassInput");
+    const statusEl = document.getElementById("classStatusMsg");
+    const btn = document.getElementById("addClassBtn");
+    const newName = input.value.trim();
+
+    if (!newName) return;
+    if (appSettings.classes.some(c => c.toLowerCase() === newName.toLowerCase())) {
+      await modalAlert("That class already exists.", "Duplicate Class");
+      return;
+    }
+
+    const updatedClasses = [...appSettings.classes, newName];
+    const updatedActive = { ...appSettings.activeClasses, [newName]: true };
+    const updatedClassPasswords = {
+      ...appSettings.classPasswords,
+      [newName]: { ...DEFAULT_GROUP_PASSWORDS }
+    };
+
+    btn.disabled = true;
+
+    try {
+      await setDoc(settingsDocRef, {
+        classes: updatedClasses,
+        activeClasses: updatedActive,
+        classPasswords: updatedClassPasswords,
+        investigationData: appSettings.investigationData,
+        teacherPin: appSettings.teacherPin
+      }, { merge: true });
+
+      appSettings.classes = updatedClasses;
+      appSettings.activeClasses = updatedActive;
+      appSettings.classPasswords = updatedClassPasswords;
+      populateClassDropdowns();
+      document.getElementById("settingsClassSelect").value = newName;
+      renderSettingsUI();
+      input.value = "";
+
+      statusEl.className = "success-msg";
+      statusEl.textContent = `✅ Added "${newName}" (Active)! Customize its passwords below.`;
+      setTimeout(() => { statusEl.textContent = ""; }, 4000);
+    } catch (err) {
+      console.error("Failed to add class:", err);
+      statusEl.className = "error-msg";
+      statusEl.textContent = `⚠️ Firebase Error (${err.code || err.message}): Check your Firestore Rules.`;
+    } finally {
+      btn.disabled = false;
+    }
+  };
+
+  window.removeClass = async (clsName) => {
+    const confirmed = await modalConfirm(`Remove "${clsName}" permanently from the class list?`, "Remove Class");
+    if (!confirmed) return;
+
+    const statusEl = document.getElementById("classStatusMsg");
+    const updatedClasses = appSettings.classes.filter(c => c !== clsName);
+    const updatedActive = { ...appSettings.activeClasses };
+    const updatedClassPasswords = { ...appSettings.classPasswords };
+    delete updatedActive[clsName];
+    delete updatedClassPasswords[clsName];
+
+    try {
+      await setDoc(settingsDocRef, {
+        classes: updatedClasses,
+        activeClasses: updatedActive,
+        classPasswords: updatedClassPasswords,
+        investigationData: appSettings.investigationData,
+        teacherPin: appSettings.teacherPin
+      });
+
+      appSettings.classes = updatedClasses;
+      appSettings.activeClasses = updatedActive;
+      appSettings.classPasswords = updatedClassPasswords;
+      populateClassDropdowns();
+      renderSettingsUI();
+
+      statusEl.className = "success-msg";
+      statusEl.textContent = `✅ Removed "${clsName}".`;
+      setTimeout(() => { statusEl.textContent = ""; }, 3000);
+    } catch (err) {
+      console.error("Failed to remove class:", err);
+      statusEl.className = "error-msg";
+      statusEl.textContent = `⚠️ Firebase Error (${err.code || err.message})`;
+    }
+  };
+
+  window.saveSettingsToFirebase = async () => {
+    const selectedCls = document.getElementById("settingsClassSelect").value;
+    const g1 = document.getElementById("pwGroup1").value.trim();
+    const g2 = document.getElementById("pwGroup2").value.trim();
+    const g3 = document.getElementById("pwGroup3").value.trim();
+    const g4 = document.getElementById("pwGroup4").value.trim();
+    const tPin = document.getElementById("pwTeacher").value.trim();
+
+    if (!g1 || !g2 || !g3 || !g4 || !tPin) {
+      await modalAlert("None of the passwords or the Teacher PIN can be empty.", "Missing Fields");
+      return;
+    }
+
+    const updatedClassPasswords = {
+      ...appSettings.classPasswords,
+      [selectedCls]: {
+        "Group 1": g1,
+        "Group 2": g2,
+        "Group 3": g3,
+        "Group 4": g4
+      }
+    };
+
+    const updated = {
+      classes: appSettings.classes,
+      activeClasses: appSettings.activeClasses,
+      classPasswords: updatedClassPasswords,
+      investigationData: appSettings.investigationData,
+      teacherPin: tPin
+    };
+
+    try {
+      await setDoc(settingsDocRef, updated, { merge: true });
+      appSettings = updated;
+
+      const msgEl = document.getElementById("settingsStatusMsg");
+      msgEl.className = "success-msg";
+      msgEl.textContent = `✅ Saved passwords for ${selectedCls} & Teacher PIN!`;
+      setTimeout(() => { msgEl.textContent = ""; }, 3500);
+    } catch (err) {
+      console.error("Failed to save settings:", err);
+      const msgEl = document.getElementById("settingsStatusMsg");
+      msgEl.className = "error-msg";
+      msgEl.textContent = `⚠️ Failed to save (${err.code || err.message}).`;
+    }
+  };
+</script>
+</body>
+</html>
